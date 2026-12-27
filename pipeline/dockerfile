@@ -1,0 +1,13 @@
+# what will base the image on
+FROM python:3.13.11-slim
+
+RUN pip install pandas pyarrow
+
+# set up the working directory
+WORKDIR /app
+
+# copy the pipeline
+COPY pipeline.py .
+
+# define what to do when the container starts
+ENTRYPOINT ["python", "pipeline.py"]

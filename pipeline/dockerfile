@@ -19,7 +19,7 @@ COPY "pyproject.toml" "uv.lock" ".python-version" ./
 RUN uv sync --locked
 
 # copy the pipeline
-COPY pipeline.py .
+COPY ingest_data.py .
 
 # define what to do when the container starts
-ENTRYPOINT ["python", "pipeline.py"]
+ENTRYPOINT ["python", "ingest_data.py"]
